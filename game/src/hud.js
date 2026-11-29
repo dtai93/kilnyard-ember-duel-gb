@@ -24,7 +24,7 @@ export function drawHud(ctx, w, h, fighters, match, event, training = false, cpu
     ctx.fillText(`${Math.ceil(f.hp)}%`, i ? x + 522 : x + 515, 57);
     bar(ctx, x + 14, 70, 510, 17, f.hp / 100, f.data.color, Math.min(1, f.hp / 100 + .09));
     ctx.fillStyle = '#f8ce72'; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'left';
-    ctx.fillText(`READ ${Math.floor(f.read)}  ${'◆'.repeat(match.wins[i])}${'◇'.repeat(2 - match.wins[i])}`, x + 14, 108);
+    ctx.fillText(`READ ${Math.floor(f.read)}  ${'◆'.repeat(match.wins[i])}${'◇'.repeat(Math.max(0, 2 - match.wins[i]))}`, x + 14, 108);
     plate(ctx, x + 9, 142, 520, 47, '#101a2be8');
     drawFrameDataStrip(ctx, f, x + 20, 162, 154);
     bar(ctx, x + 350, 169, 155, 10, f.read / 100, '#ffd36e');
@@ -46,7 +46,7 @@ export function drawHud(ctx, w, h, fighters, match, event, training = false, cpu
     ctx.fillText(`${f.combo} HITS · ${f.comboDamage} DMG`, 640, 313);
   }
   if (match.bannerFrames > 0) {
-    if (match.screen === 'report') {
+    if (match.screen === 'report' || fighters.some(f => f.hp <= 0)) {
       plate(ctx, 565, 331, 150, 34, '#7b2725ed'); ctx.fillStyle = '#fff0d3';
       ctx.font = '900 21px system-ui'; ctx.fillText('K.O.', 640, 355);
     }

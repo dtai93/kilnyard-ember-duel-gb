@@ -16,3 +16,9 @@ Phase 2 depth and original features:
 - Added title and clickable fighter select screens, move reach bars, training details, match statistics, and recorded health-over-time report graph.
 - Refreshed and visually inspected the four deterministic 1280x800 screenshots; corrected range labels and seeded the KO report health history.
 - Validated JavaScript syntax and generated the dossier output; next run should refresh the output copy after final screenshot captures.
+- Phase 3: deepened the kiln yard with layered rooflines, brick detail, pottery racks, animated smoke, lantern flicker, and drifting embers.
+- Enlarged and refined fighter poses with clearer outlines, two-tone shading, face details, guard/crouch/attack silhouettes, and hit reactions.
+- Added gesture-unlocked WebAudio percussion and synthesized hit, block, round, and KO cues; heavy hits shake the view and counters add freeze frames.
+- Improved impact streaks and block-shield sparks; kept the KO judge scene in the live arena with a visible 2-1 score and empty health bar.
+- Recaptured and inspected all four 1280x800 JPEGs; the current KO framing preserves both fighters and the match result.
+- Verified game JavaScript syntax and ran main.ts twice; dossier.json SHA-256 matched and output contained the game and all four screenshots.

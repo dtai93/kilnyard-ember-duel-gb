@@ -14,7 +14,7 @@ export function stageShot(name, fighters, match, step) {
   fighters[0].facing = 1; fighters[1].facing = -1;
   match.frame = name === 'cover' ? 1380 : name === 'ko' ? 3500 : 600;
   match.round = name === 'cover' ? 2 : name === 'ko' ? 3 : 1;
-  match.wins = name === 'cover' ? [1, 0] : name === 'ko' ? [1, 1] : [0, 0];
+  match.wins = name === 'cover' ? [1, 0] : name === 'ko' ? [2, 1] : [0, 0];
   match.history = name === 'ko'
     ? [[1, 100, 100], [1, 84, 92], [1, 61, 75], [2, 100, 100], [2, 78, 64], [2, 46, 31], [3, 100, 100], [3, 64, 5]]
     : [[1, 100, 100], [1, 88, 91], [1, 82, 71]];
@@ -36,7 +36,7 @@ export function stageShot(name, fighters, match, step) {
   key('ArrowRight', false); key('KeyL', false); key('KeyG', false);
   key('KeyK', false); key('KeyH', false);
   if (name === 'ko' && fighters[1].hp <= 0) {
-    match.screen = 'report'; match.banner = 'MIRA WINS 2-1'; match.bannerFrames = 220;
+    match.screen = 'fight'; match.banner = 'MIRA WINS 2-1'; match.bannerFrames = 220;
   }
   if (name === 'block') fighters[1].state = 'block-high';
   return true;

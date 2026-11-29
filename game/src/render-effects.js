@@ -34,7 +34,19 @@ export function drawEffects(ctx, w, h, flash, fighters, training, flashFrames) {
       ctx.beginPath();
       for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; const px = x + Math.cos(a) * 45, py = y + Math.sin(a) * 45; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
       ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#b7edff'; ctx.lineWidth = 3;
+      for (let i = 0; i < 6; i++) {
+        const a = i * Math.PI / 3, r = 51;
+        ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
+        ctx.lineTo(x + Math.cos(a) * (r + 18), y + Math.sin(a) * (r + 18)); ctx.stroke();
+      }
     } else {
+      ctx.strokeStyle = '#fff2c4'; ctx.lineWidth = 4;
+      for (let i = 0; i < 10; i++) {
+        const a = i * Math.PI / 5, inner = 56, outer = 78 + (i % 2) * 12;
+        ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * inner, y + Math.sin(a) * inner);
+        ctx.lineTo(x + Math.cos(a) * outer, y + Math.sin(a) * outer); ctx.stroke();
+      }
       ctx.fillStyle = '#ffb34e'; ctx.strokeStyle = '#fff0bd'; ctx.lineWidth = 3;
       ctx.beginPath();
       for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, r = i % 2 ? 17 : 50; const px = x + Math.cos(a) * r, py = y + Math.sin(a) * r; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }

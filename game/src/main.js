@@ -18,6 +18,7 @@ import { cpuInput } from './cpu-opponent.js';
 import { launchProjectile, updateProjectiles, drawProjectiles } from './projectiles.js';
 import { spendEmberBreak, applyBreak } from './read-meter.js';
 import { drawTitleScreen } from './screens.js';
+import { startAudio, playSound } from './audio.js';
 
 const canvas = document.querySelector('#arena'), ctx = canvas.getContext('2d');
 const seed = Number(new URLSearchParams(location.search).get('seed')) || 1;
@@ -27,13 +28,14 @@ const picks = [0, 2];
 const keyboard = createKeyboard(), buffer = createInputBuffer(keyboard.controls);
 const match = createMatch(), query = new URLSearchParams(location.search);
 let frame = 0, acc = 0, last = performance.now(), hitStop = 0, flash = null;
-let flashFrames = 0, training = false;
+let flashFrames = 0, training = false, shakeFrames = 0, shakeX = 0, shakeY = 0;
 let projectiles = [];
 const shot = query.get('shot');
 let cpuMode = 'HUMAN';
 
 window.addEventListener('keydown', event => {
   if (event.repeat) return;
+  startAudio();
   if (event.code === 'F1') { training = !training; event.preventDefault(); }
   if (event.code === 'Escape') {
     match.screen = match.screen === 'title' ? 'select' : 'title';
@@ -112,9 +114,15 @@ function step() {
       : result.counter ? 'COUNTER HIT' : result.punish ? 'PUNISH!' : `−${result.damage}`,
     x: (fighters[0].x + fighters[1].x) / 2, y: target.y - 104, damage: result.damage, actor: attacker };
     flashFrames = 38; hitStop = result.stop;
+    playSound(result.type === 'blocked' ? 'blocked' : attacker.lastMove?.damage > 12 ? 'heavy' : 'hit');
+    if (result.type === 'hit' && attacker.lastMove?.damage > 12) shakeFrames = 8;
+    if (shakeFrames > 0) { shakeX = (random() - .5) * 13; shakeY = (random() - .5) * 9; }
   }
   if (flashFrames > 0) flashFrames--; else flash = null;
+  const previousScreen = match.screen;
   tickMatch(match, fighters);
+  if (match.screen !== previousScreen) playSound(match.screen === 'report' || match.screen === 'round-end' ? 'ko' : 'round');
+  if (shakeFrames > 0) shakeFrames--;
 }
 function paint() {
   const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -122,6 +130,7 @@ function paint() {
     canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
   }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (shakeFrames > 0) ctx.translate(shakeX * shakeFrames / 8, shakeY * shakeFrames / 8);
   if (shot === 'select') drawSelect(ctx, innerWidth, innerHeight, frame);
   else if (match.screen === 'title') drawTitleScreen(ctx, innerWidth, innerHeight, frame);
   else if (match.screen === 'select') drawSelect(ctx, innerWidth, innerHeight, frame, picks, cpuMode);

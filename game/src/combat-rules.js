@@ -26,5 +26,5 @@ export function applyCombat(attacker, defender, hit) {
   attacker.attacksLanded++; attacker.damageDealt += damage;
   attacker.maxCombo = Math.max(attacker.maxCombo, attacker.combo);
   if (punish) { attacker.read = Math.min(100, attacker.read + 24); attacker.punishes++; }
-  return { type: 'hit', damage, counter, punish, stop: move.damage > 12 ? 7 : 4 };
+  return { type: 'hit', damage, counter, punish, stop: (move.damage > 12 ? 7 : 4) + (counter ? 2 : 0) };
 }
