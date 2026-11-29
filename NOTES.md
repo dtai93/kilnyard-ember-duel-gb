@@ -22,3 +22,9 @@ Phase 2 depth and original features:
 - Improved impact streaks and block-shield sparks; kept the KO judge scene in the live arena with a visible 2-1 score and empty health bar.
 - Recaptured and inspected all four 1280x800 JPEGs; the current KO framing preserves both fighters and the match result.
 - Verified game JavaScript syntax and ran main.ts twice; dossier.json SHA-256 matched and output contained the game and all four screenshots.
+- Phase 4: moved the combo callout clear of both fighters and raised the KO result card above the hit; refreshed all four deterministic screenshots.
+- Cover: two distinct fighters, health bars, reach arc, counter spark, and combo are obvious, but small frame-strip details soften at thumbnail size.
+- Block: both fighters, health, blue shield, chip, reach, and training boxes read clearly, though training-history text is tiny in the contact sheet.
+- KO: the empty health bar, K.O., and MIRA WINS 2-1 are unmistakable with both fighters present, but the result banner still occupies much of the upper arena.
+- Select: four distinct silhouettes, names, reach bars, and stats are clear, while fine move labels become hard to read when reduced.
+- Ran main.ts twice with matching dossier hashes; verified four output JPEGs at 1280x800, each below 256 KiB, plus output game/index.html.

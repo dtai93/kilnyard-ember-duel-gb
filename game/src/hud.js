@@ -41,17 +41,17 @@ export function drawHud(ctx, w, h, fighters, match, event, training = false, cpu
     ctx.font = 'bold 24px system-ui'; ctx.fillText(`PAUSED  ·  C: ${cpuMode}`, 640, 239);
   }
   if (fighters.some(f => f.combo > 1)) {
-    const f = fighters.find(f => f.combo > 1); plate(ctx, 490, 276, 300, 58, '#151c2dea');
+    const f = fighters.find(f => f.combo > 1); plate(ctx, 856, 205, 370, 58, '#151c2dea');
     ctx.fillStyle = '#ffe08b'; ctx.font = 'bold 26px system-ui';
-    ctx.fillText(`${f.combo} HITS · ${f.comboDamage} DMG`, 640, 313);
+    ctx.fillText(`${f.combo} HITS · ${f.comboDamage} DMG`, 1041, 242);
   }
   if (match.bannerFrames > 0) {
     if (match.screen === 'report' || fighters.some(f => f.hp <= 0)) {
-      plate(ctx, 565, 331, 150, 34, '#7b2725ed'); ctx.fillStyle = '#fff0d3';
-      ctx.font = '900 21px system-ui'; ctx.fillText('K.O.', 640, 355);
+      plate(ctx, 565, 205, 150, 34, '#7b2725ed'); ctx.fillStyle = '#fff0d3';
+      ctx.font = '900 21px system-ui'; ctx.fillText('K.O.', 640, 229);
     }
-    plate(ctx, 435, 365, 410, 74, '#171b2af0'); ctx.fillStyle = '#ffe7b0';
-    ctx.font = '900 38px system-ui'; ctx.fillText(match.banner, 640, 413);
+    plate(ctx, 435, 244, 410, 74, '#171b2af0'); ctx.fillStyle = '#ffe7b0';
+    ctx.font = '900 38px system-ui'; ctx.fillText(match.banner, 640, 292);
   }
   plate(ctx, 160, 742, 960, 42, '#101723df'); ctx.fillStyle = '#f4e3c3';
   ctx.font = 'bold 15px system-ui'; ctx.fillText('P1  A/D MOVE · W JUMP · S LOW · F LIGHT · G HEAVY · H ART · R THROW      P2  ←/→ · ↑ · ↓ · K/L · ; · P', 640, 769);
