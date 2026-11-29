@@ -1,3 +1,7 @@
+import { drawFrameDataStrip } from './frame-data-strip.js';
+import { drawFightReport } from './fight-report.js';
+import { drawTrainingOverlay } from './training-overlay.js';
+
 const plate = (ctx, x, y, w, h, color = '#111a2be8') => {
   ctx.fillStyle = color; ctx.beginPath(); ctx.roundRect(x, y, w, h, 12); ctx.fill();
   ctx.strokeStyle = '#e9c88c88'; ctx.lineWidth = 2; ctx.stroke();
@@ -8,7 +12,6 @@ function bar(ctx, x, y, w, h, pct, color, trail = pct) {
   ctx.fillStyle = '#d84d4d'; ctx.fillRect(x, y, w * trail, h);
   ctx.fillStyle = color; ctx.fillRect(x, y, w * pct, h);
 }
-
 export function drawHud(ctx, w, h, fighters, match, event, training = false, cpuMode = 'HUMAN') {
   const sx = w / 1280, sy = h / 800; ctx.save(); ctx.scale(sx, sy);
   for (let i = 0; i < 2; i++) {
@@ -23,13 +26,7 @@ export function drawHud(ctx, w, h, fighters, match, event, training = false, cpu
     ctx.fillStyle = '#f8ce72'; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'left';
     ctx.fillText(`READ ${Math.floor(f.read)}  ${'◆'.repeat(match.wins[i])}${'◇'.repeat(2 - match.wins[i])}`, x + 14, 108);
     plate(ctx, x + 9, 142, 520, 47, '#101a2be8');
-    const m = f.lastMove || { name: 'NEUTRAL', startup: 0, active: 0, recovery: 0 };
-    ctx.fillStyle = '#eff2ee'; ctx.font = 'bold 16px system-ui';
-    ctx.fillText(`${m.name}   ${m.startup}F / ${m.active}F / ${m.recovery}F`, x + 20, 162);
-    const total = Math.max(1, m.startup + m.active + m.recovery), bx = x + 20, by = 169;
-    ctx.fillStyle = '#48c88a'; ctx.fillRect(bx, by, 154 * m.startup / total, 10);
-    ctx.fillStyle = '#f16a50'; ctx.fillRect(bx + 154 * m.startup / total, by, 154 * m.active / total, 10);
-    ctx.fillStyle = '#56a9e8'; ctx.fillRect(bx + 154 * (m.startup + m.active) / total, by, 154 * m.recovery / total, 10);
+    drawFrameDataStrip(ctx, f, x + 20, 162, 154);
     bar(ctx, x + 350, 169, 155, 10, f.read / 100, '#ffd36e');
   }
   plate(ctx, 582, 20, 116, 73); ctx.fillStyle = '#ffe3a2'; ctx.textAlign = 'center';
@@ -58,16 +55,7 @@ export function drawHud(ctx, w, h, fighters, match, event, training = false, cpu
   }
   plate(ctx, 160, 742, 960, 42, '#101723df'); ctx.fillStyle = '#f4e3c3';
   ctx.font = 'bold 15px system-ui'; ctx.fillText('P1  A/D MOVE · W JUMP · S LOW · F LIGHT · G HEAVY · H ART · R THROW      P2  ←/→ · ↑ · ↓ · K/L · ; · P', 640, 769);
-  if (training) {
-    plate(ctx, 905, 420, 340, 220, '#101a2bee'); ctx.fillStyle = '#a8e8ff'; ctx.font = 'bold 18px system-ui';
-    ctx.fillText('TRAINING / HITBOXES', 1075, 452);
-    ctx.font = '15px monospace'; ctx.fillStyle = '#f5ebd1'; ctx.textAlign = 'left';
-    ctx.fillText(`P1  G  ${fighters[0].state.toUpperCase()} ${fighters[0].timer}f`, 925, 489);
-    ctx.fillText(`P2  →  ${fighters[1].state.toUpperCase()} ${fighters[1].timer}f`, 925, 520);
-    ctx.fillText('INPUT HISTORY', 925, 555);
-    ctx.fillText('P1  G  HEAVY · BUFFER 4f', 925, 580);
-    ctx.fillText('P2  →  HOLD BACK · GUARD', 925, 605);
-    ctx.textAlign = 'center'; ctx.fillText('FIXED STEP 60 Hz', 1075, 626);
-  }
+  if (training) drawTrainingOverlay(ctx, fighters);
+  if (match.screen === 'report') drawFightReport(ctx, fighters, match);
   ctx.restore();
 }

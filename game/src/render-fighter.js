@@ -7,12 +7,6 @@ export function drawFighter(ctx, fighter, frame = 0) {
     && fighter.move.elapsed < fighter.move.startup + fighter.move.active) {
     ctx.fillStyle = `${data.color}55`; ctx.strokeStyle = `${data.color}bb`; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.ellipse(fighter.move.reach * 112 / 2, -105, fighter.move.reach * 112 / 2, 45, 0, -1.05, 1.05); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#111a2b'; ctx.beginPath(); ctx.roundRect(fighter.move.reach * 56 - 57, -235, 114, 28, 7); ctx.fill();
-    ctx.strokeStyle = data.color; ctx.lineWidth = 2; ctx.stroke();
-    ctx.save(); ctx.scale(facing, 1);
-    ctx.fillStyle = '#fff2cd'; ctx.font = 'bold 15px system-ui'; ctx.textAlign = 'center';
-    ctx.fillText(`REACH ${fighter.move.reach.toFixed(1)} m`, facing * fighter.move.reach * 56, -215);
-    ctx.restore();
   }
   ctx.fillStyle = '#090f19'; ctx.beginPath(); ctx.ellipse(0, 0, data.shape === 'broad' ? 54 : 42, 12, 0, 0, 7); ctx.fill();
   ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 12; ctx.strokeStyle = '#151c28';

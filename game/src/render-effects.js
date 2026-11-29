@@ -9,6 +9,23 @@ export function drawEffects(ctx, w, h, flash, fighters, training, flashFrames) {
     }
     ctx.setLineDash([]);
   }
+  for (const f of fighters) {
+    const m = f.move;
+    if (flash && flash.actor && flash.actor !== f) continue;
+    if (!m || m.elapsed < m.startup || m.elapsed >= m.startup + m.active) continue;
+    const x = f.x * (w / 1280), y = (f.y - 215) * (h / 800);
+    const reach = m.reach * 112 * (w / 1280);
+    ctx.globalAlpha = .32; ctx.fillStyle = f.data.color;
+    ctx.beginPath(); ctx.ellipse(x + f.facing * reach / 2, y + 80 * h / 800, reach / 2, 54 * h / 800, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = .95; ctx.strokeStyle = f.data.color; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(x, y + 80 * h / 800); ctx.lineTo(x + f.facing * reach, y + 80 * h / 800); ctx.stroke();
+    const tagX = x;
+    const tagY = y - 58 * h / 800;
+    ctx.fillStyle = '#101723e8'; ctx.beginPath();
+    ctx.roundRect(tagX - 68, tagY - 14, 136, 28, 8); ctx.fill();
+    ctx.fillStyle = '#fff1c8'; ctx.font = 'bold 16px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText(`REACH ${m.reach.toFixed(1)} m`, tagX, tagY + 5);
+  }
   if (flash) {
     const x = flash.x, y = flash.y, alpha = Math.min(1, flashFrames / 10);
     ctx.globalAlpha = alpha;

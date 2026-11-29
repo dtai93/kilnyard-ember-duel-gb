@@ -10,11 +10,14 @@ export function stageShot(name, fighters, match, step) {
   const picks = name === 'block' ? [1, 3] : name === 'ko' ? [2, 3] : [0, 2];
   for (let i = 0; i < 2; i++) fighters[i].data = rosterPick(picks[i]);
   fighters[0].x = name === 'block' ? 560 : 535;
-  fighters[1].x = name === 'block' ? 690 : 735;
+  fighters[1].x = name === 'block' ? 690 : name === 'ko' ? 650 : 735;
   fighters[0].facing = 1; fighters[1].facing = -1;
   match.frame = name === 'cover' ? 1380 : name === 'ko' ? 3500 : 600;
   match.round = name === 'cover' ? 2 : name === 'ko' ? 3 : 1;
   match.wins = name === 'cover' ? [1, 0] : name === 'ko' ? [1, 1] : [0, 0];
+  match.history = name === 'ko'
+    ? [[1, 100, 100], [1, 84, 92], [1, 61, 75], [2, 100, 100], [2, 78, 64], [2, 46, 31], [3, 100, 100], [3, 64, 5]]
+    : [[1, 100, 100], [1, 88, 91], [1, 82, 71]];
   match.banner = name === 'cover' ? 'ROUND 2 · FIGHT' : name === 'ko' ? 'ROUND 3 · FINAL' : 'FIGHT';
   match.bannerFrames = 0; match.screen = 'fight';
   if (name === 'cover') {
